@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Linkly")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe43ac6a3b2816ba718ef5b49e33e32a851e9e9f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Linkly")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Linkly")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
