@@ -1,10 +1,233 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Короткие ссылки и пасты";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge fade-up">
+            <span class="pulse" aria-hidden="true"></span>
+            Linkly · сокращатель ссылок и паст-хостинг
+        </div>
+        <h1 class="hero-title fade-up" style="--d:.06s">
+            Короткие ссылки.<br />
+            <span class="grad">Чистый текст.</span> Одна минута.
+        </h1>
+        <p class="hero-sub fade-up" style="--d:.12s">
+            Вставьте длинный URL или вставьте текст — получите короткую ссылку,
+            которой можно поделиться сразу. Без регистрации и лишних шагов.
+        </p>
+        <div class="hero-actions fade-up" style="--d:.18s">
+            <a class="btn btn-primary btn-lg" href="#tool">Сократить ссылку</a>
+            <a class="btn btn-ghost btn-lg" href="#tool" data-scroll-tab="paste">Создать паст</a>
+        </div>
+        <div class="hero-meta fade-up" style="--d:.24s">
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Готово за секунду
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                Ссылки живут 3 дня, пасты — 7
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4z"/></svg>
+                Без аккаунтов
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- Tool -->
+<section class="section" id="tool" data-tab-scope>
+    <div class="container">
+        <div class="tool">
+            <div class="tool-card fade-up">
+                <div class="tabs is-block" role="tablist" data-tabs>
+                    <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="link">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h3a5 5 0 0 1 0 10h-3m-6 0H6a5 5 0 0 1 0-10h3"/><path d="M8 12h8"/></svg>
+                        Сократить ссылку
+                    </button>
+                    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="paste">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+                        Новый паст
+                    </button>
+                </div>
+
+                <!-- Link panel -->
+                <div class="tab-panel is-active" data-panel="link">
+                    <form id="link-form" class="stack" novalidate>
+                        <div class="field">
+                            <label class="label" for="link-url">Длинная ссылка</label>
+                            <input class="input" id="link-url" name="url" type="url" inputmode="url"
+                                   placeholder="https://example.com/very/long/path?with=parameters"
+                                   autocomplete="off" spellcheck="false" required />
+                            <p class="hint" id="link-hint" role="status"></p>
+                        </div>
+                        <button class="btn btn-primary btn-block" type="submit">Сократить ссылку</button>
+                    </form>
+
+                    <div class="result is-hidden" id="link-result">
+                        <div class="result-head">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Готово — ваша короткая ссылка
+                        </div>
+                        <div class="result-url-row">
+                            <a class="result-url" id="link-result-url" href="#" target="_blank" rel="noopener"></a>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn btn-primary" type="button" data-copy="#link-result-url">Копировать</button>
+                            <a class="btn btn-ghost" id="link-result-open" href="#" target="_blank" rel="noopener">Открыть</a>
+                            <button class="btn btn-ghost" type="button" id="link-again">Ещё одна</button>
+                        </div>
+                        <p class="result-note">Ссылка сохранена в разделе «Мои ссылки» — список хранится только в этом браузере.</p>
+                    </div>
+                </div>
+
+                <!-- Paste panel -->
+                <div class="tab-panel" data-panel="paste">
+                    <form id="paste-form" class="stack" novalidate>
+                        <div class="field">
+                            <span class="label" id="paste-type-label">Тип содержимого</span>
+                            <div class="pills" role="radiogroup" aria-labelledby="paste-type-label">
+                                <label class="pill">
+                                    <input type="radio" name="contentType" value="Text" checked />
+                                    <span>Текст</span>
+                                </label>
+                                <label class="pill">
+                                    <input type="radio" name="contentType" value="Markdown" />
+                                    <span>Markdown</span>
+                                </label>
+                                <label class="pill">
+                                    <input type="radio" name="contentType" value="Code" />
+                                    <span>Код</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="label" for="paste-content">Содержимое</label>
+                            <textarea class="textarea" id="paste-content" name="content"
+                                      placeholder="Вставьте сюда текст, заметку или кусок кода…"
+                                      spellcheck="false" required></textarea>
+                            <div class="field-foot">
+                                <p class="hint" id="paste-hint" role="status"></p>
+                                <span id="paste-counter">0 симв.</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-block" type="submit">Создать паст</button>
+                    </form>
+
+                    <div class="result is-hidden" id="paste-result">
+                        <div class="result-head">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Паст создан — можно отправлять
+                        </div>
+                        <div class="result-url-row">
+                            <a class="result-url" id="paste-result-url" href="#" target="_blank" rel="noopener"></a>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn btn-primary" type="button" data-copy="#paste-result-url">Копировать</button>
+                            <a class="btn btn-ghost" id="paste-result-open" href="#" target="_blank" rel="noopener">Открыть</a>
+                            <button class="btn btn-ghost" type="button" id="paste-again">Ещё один</button>
+                        </div>
+                        <p class="result-note">Паст доступен по ссылке 7 дней, затем удаляется автоматически.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+    <div class="container">
+        <div class="section-head center">
+            <div class="eyebrow">Возможности</div>
+            <h2 class="section-title">Всё нужное — <span class="gradient-text">и ничего лишнего</span></h2>
+            <p class="section-sub">Linkly делает две вещи хорошо: сокращает ссылки и отдаёт текст по короткой ссылке.</p>
+        </div>
+
+        <div class="features">
+            <article class="feature fade-up">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3>Мгновенно</h3>
+                <p>Одно поле, одна кнопка. Короткая ссылка появляется сразу, без регистрации и ожидания.</p>
+            </article>
+
+            <article class="feature fade-up" style="--d:.06s">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+                </div>
+                <h3>Статистика переходов</h3>
+                <p>Считаем клики по каждой ссылке и просмотры пастов — видно, что действительно читают.</p>
+            </article>
+
+            <article class="feature fade-up" style="--d:.12s">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                </div>
+                <h3>Авто-истечение</h3>
+                <p>Ссылки живут 3 дня, пасты — 7. Дальше они удаляются сами: цифры не копятся вечно.</p>
+            </article>
+
+            <article class="feature fade-up" style="--d:.18s">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>
+                </div>
+                <h3>Текст, Markdown и код</h3>
+                <p>Пасты рендерятся по типу: обычный текст, Markdown с разметкой или моноширинный код.</p>
+            </article>
+
+            <article class="feature fade-up" style="--d:.24s">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h3>Приватность</h3>
+                <p>Без аккаунтов, куки-трекеров и рекламы. Ваш дашборд хранится только в вашем браузере.</p>
+            </article>
+
+            <article class="feature fade-up" style="--d:.3s">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                </div>
+                <h3>Личный дашборд</h3>
+                <p>Все созданные ссылки и пасты — в одном месте: копирование, переход и удаление в один клик.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="section" id="how">
+    <div class="container">
+        <div class="section-head center">
+            <div class="eyebrow">Как это работает</div>
+            <h2 class="section-title">Три шага — и готово</h2>
+        </div>
+
+        <div class="steps">
+            <article class="step fade-up">
+                <h3>Вставьте ссылку или текст</h3>
+                <p>Длинный URL во вкладке «Сократить ссылку» или любое содержимое во вкладке «Новый паст».</p>
+            </article>
+            <article class="step fade-up" style="--d:.08s">
+                <h3>Нажмите кнопку</h3>
+                <p>Linkly сгенерирует короткий код из шести символов и сохранит объект в базе.</p>
+            </article>
+            <article class="step fade-up" style="--d:.16s">
+                <h3>Скопируйте и отправьте</h3>
+                <p>Готовая ссылка сразу в буфере обмена — делитесь в чате, почте или посту.</p>
+            </article>
+        </div>
+
+        <div class="cta-band fade-up">
+            <h2>Готовы сделать ссылку короче?</h2>
+            <p>Откройте инструмент выше — это займёт меньше минуты, чем прочитать этот абзац.</p>
+            <a class="btn btn-primary btn-lg" href="#tool">Перейти к инструменту</a>
+        </div>
+    </div>
+</section>

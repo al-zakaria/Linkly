@@ -1,26 +1,37 @@
-﻿@page
+@page
 @model ErrorModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = "Ошибка";
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<section class="page-head">
+    <div class="container">
+        <div class="eyebrow">Ошибка</div>
+        <h1 class="page-title">Что-то <span class="gradient-text">пошло не так</span></h1>
+        <p class="page-sub">Не удалось обработать запрос. Попробуйте ещё раз или вернитесь на главную.</p>
+    </div>
+</section>
 
-@if (Model.ShowRequestId)
-{
-    <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
-    </p>
-}
+<section class="section" style="padding-top:28px">
+    <div class="container prose">
+        <div class="card state-card">
+            <div class="state-emoji">🛠️</div>
+            <h2>Запрос не обработан</h2>
+            <p>
+                Если ошибка повторяется — вернитесь на главную и попробуйте ещё раз.
+            </p>
 
-<h3>Development Mode</h3>
-<p>
-    Swapping to the <strong>Development</strong> environment displays detailed information about the error that occurred.
-</p>
-<p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
-</p>
+            @if (Model.ShowRequestId)
+            {
+                <p class="muted" style="font-size:.88rem">
+                    ID запроса: <code class="mono">@Model.RequestId</code>
+                </p>
+            }
+
+            <div class="state-actions">
+                <a class="btn btn-primary" asp-page="/Index">На главную</a>
+                <a class="btn btn-ghost" asp-page="/Dashboard">Мои ссылки</a>
+            </div>
+        </div>
+    </div>
+</section>

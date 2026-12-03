@@ -1,0 +1,26 @@
+@page "/p/{code}"
+@model ViewerModel
+@{
+    ViewData["Title"] = $"Паст /{Model.Code}";
+}
+
+<section class="page-head">
+    <div class="container">
+        <div class="eyebrow">Просмотр паста</div>
+        <h1 class="page-title">Паст <span class="gradient-text mono">/@Model.Code</span></h1>
+        <p class="page-sub">Содержимое загружается с сервера Linkly и показывается здесь — с удобной разметкой и статистикой.</p>
+    </div>
+</section>
+
+<section class="section viewer" style="padding-top:28px">
+    <div class="container" data-viewer data-code="@Model.Code">
+        <div class="card viewer-card" id="viewer-body">
+            <div class="skeleton-stack">
+                <div class="skeleton" style="height:26px;width:40%"></div>
+                <div class="skeleton" style="height:14px;width:70%"></div>
+                <div class="skeleton" style="height:14px;width:60%"></div>
+                <div class="skeleton" style="height:180px"></div>
+            </div>
+        </div>
+    </div>
+</section>
