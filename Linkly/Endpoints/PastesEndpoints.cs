@@ -8,30 +8,33 @@ public static class PastesEndpoints
 {
     public static IEndpointRouteBuilder MapPastesEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPost("api/pastes", async (CreatePasteRequest request, ApplicationDbContext context) =>
+        app.MapPost("api/pastes", async (CreatePasteRequest request, ApplicationDbContext context, HttpRequest Request) =>
         {
-            var typeString = request.ContentType ?? "Text";
-            var contentType = Enum.TryParse<ContentType>(typeString, ignoreCase: true, out var parsedType);
+            var typeString = request.ContentType;
+            var contentType = Enum.TryParse<PasteContentType>(typeString, ignoreCase: true, out var parsedType);
+            if (!contentType)
+                return Results.BadRequest("Invalid content type. Allowed values are 'Text', 'Code', or 'Markdown'.");
 
-            var paste = Pastes.Create(request.Content, parsedType);
+            var paste = Paste.Create(request.Content, parsedType);
             context.Pastes.Add(paste);
             await context.SaveChangesAsync();
 
-            var url = new UriBuilder("https://short.ly") { Path = paste.Code }.ToString();
+            var shortUrl = $"{Request.Scheme}://{Request.Host}/{paste.Code}";
 
-            return Results.Ok(url);
+            return Results.Ok(shortUrl);
         });
 
         app.MapGet("/p/{code}", async (string code, ApplicationDbContext context) =>
         {
             var paste = await context.Pastes.FirstOrDefaultAsync(p => p.Code == code);
-            if (paste is null || !paste.IsDeleted)
+            if (paste is null || paste.IsDeleted)
                 return Results.NotFound();
 
             if (paste.ExpiresAt < DateTimeOffset.UtcNow)
-                return Results.Forbid();
+                return Results.StatusCode(StatusCodes.Status410Gone);
 
             paste.ViewCount++;
+            await context.SaveChangesAsync();
 
             return Results.Ok(paste.Content);
         });
@@ -39,7 +42,7 @@ public static class PastesEndpoints
         app.MapGet("/api/pastes/{code}", async (string code, ApplicationDbContext context) =>
         {
             var paste = await context.Pastes.FirstOrDefaultAsync(p => p.Code == code);
-            if (paste is null || !paste.IsDeleted)
+            if (paste is null || paste.IsDeleted)
                 return Results.NotFound();
 
             return Results.Ok(new
@@ -61,7 +64,7 @@ public static class PastesEndpoints
         app.MapDelete("api/pastes/{code}", async (string code, ApplicationDbContext context) =>
         {
             var paste = await context.Pastes.FirstOrDefaultAsync(p => p.Code == code);
-            if (paste is null || !paste.IsDeleted)
+            if (paste is null || paste.IsDeleted)
                 return Results.NotFound();
 
             paste.IsDeleted = true;

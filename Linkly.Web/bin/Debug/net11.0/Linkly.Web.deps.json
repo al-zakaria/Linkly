@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "Linkly.Web/1.0.0": {
+        "runtime": {
+          "Linkly.Web.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Linkly.Web/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

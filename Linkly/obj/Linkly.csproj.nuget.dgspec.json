@@ -63,6 +63,14 @@
             "Microsoft.EntityFrameworkCore.Design": {
               "target": "Package",
               "version": "[11.0.0, )"
+            },
+            "Npgsql": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[11.0.0, )"
             }
           },
           "imports": [

@@ -6,5 +6,15 @@ namespace Linkly.Data;
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)  
 {
     public DbSet<Link> Links => Set<Link>();
-    public DbSet<Pastes> Pastes => Set<Pastes>();
+    public DbSet<Paste> Pastes => Set<Paste>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Paste>(entity =>
+        {
+            entity.OwnsOne(p => p.Stats);
+        });
+    }
 }   

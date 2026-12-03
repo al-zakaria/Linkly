@@ -6,27 +6,32 @@ public static class LinksEndpoints
 {
     public static IEndpointRouteBuilder MapLinksEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPost("api/links", async (string url, ApplicationDbContext context) =>
+        app.MapPost("api/links", async (string url, ApplicationDbContext context, HttpRequest Request) =>
         {
+            var uri = Uri.TryCreate(url, UriKind.Absolute, out var validatedUri);
+            if (!uri)
+                return Results.BadRequest("Invalid URL format.");
+
             var link = Link.Create(url);
             context.Links.Add(link);
             await context.SaveChangesAsync();
 
-            var shortenedLink = new UriBuilder("https://short.ly") { Path = link.Code }.ToString();
+            var shortUrl = $"{Request.Scheme}://{Request.Host}/{link.Code}";
 
-            return Results.Ok(shortenedLink);
+            return Results.Ok(shortUrl);
         });
 
         app.MapGet("/{code}", async (string code, ApplicationDbContext context) =>
         {
             var link = await context.Links.FirstOrDefaultAsync(l => l.Code == code);
-            if (link is null || !link.IsDeleted)
+            if (link is null || link.IsDeleted)
                 return Results.NotFound();
 
             if (link.ExpiresAt < DateTimeOffset.UtcNow)
-                return Results.Forbid();
+                return Results.StatusCode(StatusCodes.Status410Gone);
 
             link.ClickCount++;
+            await context.SaveChangesAsync();
 
             return Results.Redirect(link.OriginalUrl);  
         });
@@ -34,7 +39,7 @@ public static class LinksEndpoints
         app.MapGet("/api/links/{code}", async (string code, ApplicationDbContext context) =>
         {
             var link = await context.Links.FirstOrDefaultAsync(l => l.Code == code);
-            if (link is null || !link.IsDeleted)
+            if (link is null || link.IsDeleted)
                 return Results.NotFound();
 
             return Results.Ok(new
@@ -51,7 +56,7 @@ public static class LinksEndpoints
         app.MapDelete("api/links/{code}", async (string code, ApplicationDbContext context) =>
         {
             var link = await context.Links.FirstOrDefaultAsync(l => l.Code == code);
-            if (link is null || !link.IsDeleted)
+            if (link is null || link.IsDeleted)
                 return Results.NotFound();
 
             link.IsDeleted = true;

@@ -1,8 +1,13 @@
-using System.Security.Cryptography;
+using Linkly.Data;
+using Linkly.Endpoints;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
@@ -11,16 +16,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.MapLinksEndpoints();
+app.MapPastesEndpoints();
+
 app.MapGet("/", () => "Hello World!");
 
 app.Run();
-
-public static class CodeGenerator
-{
-    public static string GenerateRandomCode(int length)
-    {
-        const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-
-        return RandomNumberGenerator.GetString(chars, length);
-    }
-}

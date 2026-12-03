@@ -1,35 +1,35 @@
-using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Linkly.Endpoints.Services;
 
 namespace Linkly.Domain;
 
-public class Pastes
+public class Paste
 {
     public Guid Id { get; set; }
     public string Code { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
-    public ContentType ContentType { get; set; } = ContentType.Text;
+    public PasteContentType ContentType { get; set; } = PasteContentType.Text;
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
     public DateTimeOffset? ExpiresAt { get; set; } = DateTimeOffset.UtcNow.AddDays(7);
     public int ViewCount { get; set; } = 0;
     public PasteStats Stats { get; set; } = null!;
     public bool IsDeleted { get; set; } = false;
 
-    public static Pastes Create(string content, ContentType contentType)
+    public static Paste Create(string content, PasteContentType contentType)
     {
         if (string.IsNullOrWhiteSpace(content))
             throw new ArgumentException("Content cannot be empty.", nameof(content));
 
-        return new Pastes
+        return new Paste
         {
             Id = Guid.NewGuid(),
             Content = content,
             ContentType = contentType,
-            Code = CodeGenerator.GenerateRandomCode(6),
+            Code = CodeGeneratorService.GenerateRandomCode(6),
             Stats = new PasteStats(content)
         };
     }
 
-    private Pastes() {} 
+    private Paste() {} 
 
     public class PasteStats
     {
@@ -55,7 +55,7 @@ public class Pastes
     }
 }
 
-public enum ContentType
+public enum PasteContentType
 {
     Text,
     Markdown,

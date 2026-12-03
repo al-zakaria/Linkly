@@ -1,3 +1,5 @@
+using Linkly.Endpoints.Services;
+
 namespace Linkly.Domain;
 
 public class Link
@@ -18,7 +20,7 @@ public class Link
         {
             Id = Guid.NewGuid(),
             OriginalUrl = originalUrl,
-            Code = CodeGenerator.GenerateRandomCode(6),
+            Code = CodeGeneratorService.GenerateRandomCode(6),
         };
     }   
 }
