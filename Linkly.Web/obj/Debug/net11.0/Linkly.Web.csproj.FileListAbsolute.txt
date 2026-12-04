@@ -32,9 +32,7 @@ C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\scopedcss\bun
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\scopedcss\projectbundle\Linkly.Web.bundle.scp.css
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\kq0qhshvtn-{0}-tchfgznwy8-tchfgznwy8.gz
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\5k40n2aue8-{0}-k59qyax9z7-k59qyax9z7.gz
-C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\6z70f2fmz4-{0}-gmtxue3pxl-gmtxue3pxl.gz
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\7y8j6fcg7y-{0}-61n19gt1b8-61n19gt1b8.gz
-C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\4uvyj1y0um-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\t9gqmtnzgp-{0}-m63nr5e1wm-m63nr5e1wm.gz
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\t4kpdcw7am-{0}-gaqwphjnqn-gaqwphjnqn.gz
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\uvvirbl8c3-{0}-ru2cxr19xd-ru2cxr19xd.gz
@@ -96,8 +94,6 @@ C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\20
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\pjjmrscs68-{0}-mlv21k5csn-mlv21k5csn.gz
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\lbkjzm9uw5-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\2kw1bj509s-{0}-ysew0n4kjn-ysew0n4kjn.gz
-C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\pr9srjl4uf-{0}-1qu9zt8479-1qu9zt8479.gz
-C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\ec7smlmgr0-{0}-1qu9zt8479-1qu9zt8479.gz
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\staticwebassets.build.json
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\staticwebassets.build.json.cache
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\staticwebassets.development.json
@@ -109,3 +105,8 @@ C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\Linkly.Web.pd
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\Linkly.Web.genruntimeconfig.cache
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\ref\Linkly.Web.dll
 C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\Linkly.Web.csproj.Up2Date
+C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\6z70f2fmz4-{0}-v12mxlob5g-v12mxlob5g.gz
+C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\3g6tpo6wj4-{0}-tahlni0sbu-tahlni0sbu.gz
+C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\4uvyj1y0um-{0}-1uk3p8kqid-1uk3p8kqid.gz
+C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\pr9srjl4uf-{0}-rhpzupeuzl-rhpzupeuzl.gz
+C:\Users\Alim\Documents\source\Linkly\Linkly.Web\obj\Debug\net11.0\compressed\ec7smlmgr0-{0}-rhpzupeuzl-rhpzupeuzl.gz

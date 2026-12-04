@@ -1,5 +1,6 @@
 using Linkly.Data;
 using Linkly.Domain;
+using Linkly.Endpoints.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace Linkly.Endpoints;
@@ -24,7 +25,7 @@ public static class PastesEndpoints
             return Results.Ok(shortUrl);
         });
 
-        app.MapGet("/p/{code}", async (string code, ApplicationDbContext context) =>
+        app.MapGet("/p/{code}", async (string code, ApplicationDbContext context, UserMetaDataService service) =>
         {
             var paste = await context.Pastes.FirstOrDefaultAsync(p => p.Code == code);
             if (paste is null || paste.IsDeleted)
@@ -34,6 +35,16 @@ public static class PastesEndpoints
                 return Results.StatusCode(StatusCodes.Status410Gone);
 
             paste.ViewCount++;
+
+            var clickEvent = ClickEvent.Create(
+                paste.Id, 
+                service.GetCountry(), 
+                service.GetUserAgent(), 
+                service.GetReferrer(), 
+                service.GetIpAddress()
+            );
+            context.ClickEvents.Add(clickEvent);
+
             await context.SaveChangesAsync();
 
             return Results.Ok(paste.Content);

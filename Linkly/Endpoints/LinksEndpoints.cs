@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Linkly.Domain;
 using Linkly.Data;
+using Linkly.Endpoints.Services;
 
 public static class LinksEndpoints
 {
@@ -21,7 +22,7 @@ public static class LinksEndpoints
             return Results.Ok(shortUrl);
         });
 
-        app.MapGet("/{code}", async (string code, ApplicationDbContext context) =>
+        app.MapGet("/{code}", async (string code, ApplicationDbContext context, UserMetaDataService service) =>
         {
             var link = await context.Links.FirstOrDefaultAsync(l => l.Code == code);
             if (link is null || link.IsDeleted)
@@ -31,6 +32,16 @@ public static class LinksEndpoints
                 return Results.StatusCode(StatusCodes.Status410Gone);
 
             link.ClickCount++;
+
+            var clickEvent = ClickEvent.Create(
+                link.Id, 
+                service.GetCountry(), 
+                service.GetUserAgent(), 
+                service.GetReferrer(), 
+                service.GetIpAddress()
+            );
+            context.ClickEvents.Add(clickEvent);
+
             await context.SaveChangesAsync();
 
             return Results.Redirect(link.OriginalUrl);  

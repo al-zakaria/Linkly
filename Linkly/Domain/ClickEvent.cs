@@ -1,6 +1,6 @@
 namespace Linkly.Domain;
 
-public class ClickEvents
+public class ClickEvent
 {
     public Guid Id { get; set; }
     public Guid ContentId { get; set; }
@@ -10,9 +10,9 @@ public class ClickEvents
     public string? Referrer { get; set; }
     public string? IpAddress { get; set; }
 
-    public static ClickEvents Create(Guid contentId, string? country, string? userAgent, string? referrer, string? ipAddress)
+    public static ClickEvent Create(Guid contentId, string? country, string? userAgent, string? referrer, string? ipAddress)
     {
-        return new ClickEvents
+        return new ClickEvent
         {
             Id = Guid.NewGuid(),
             ContentId = contentId,
