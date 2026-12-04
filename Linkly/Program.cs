@@ -21,6 +21,7 @@ app.UseHttpsRedirection();
 
 app.MapLinksEndpoints();
 app.MapPastesEndpoints();
+app.MapClicksEndpoints();
 
 app.MapGet("/", () => "Hello World!");
 
