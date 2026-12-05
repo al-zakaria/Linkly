@@ -58,17 +58,25 @@
 
                 <!-- Link panel -->
                 <div class="tab-panel is-active" data-panel="link">
-                    <form id="link-form" class="stack" novalidate>
-                        <div class="field">
-                            <label class="label" for="link-url">Длинная ссылка</label>
-                            <input class="input" id="link-url" name="url" type="url" inputmode="url"
-                                   placeholder="https://example.com/very/long/path?with=parameters"
-                                   autocomplete="off" spellcheck="false" required />
-                            <p class="hint" id="link-hint" role="status"></p>
-                        </div>
-                        <button class="btn btn-primary btn-block" type="submit">Сократить ссылку</button>
-                    </form>
+                    @if (string.IsNullOrWhiteSpace(Model.ShortenedUrl))
+                    {
+                        <form method="post" asp-page-handler="Shorten" class="stack">
+                            <div class="field">
+                                <label class="label"  for="link-url">Длинная ссылка</label>
+                                <input class="input" asp-for="UrlToShorten" type="url" inputmode="url"
+                                    placeholder="https://example.com/very/long/path?with=parameters"
+                                    autocomplete="off" spellcheck="false" required />
 
+                                <span class="hint text-danger" asp-validation-for="UrlToShorten"></span>
+
+                                @if (Model.ErrorMessage != null) {
+                                    <p class="hint" id="link-hint" role="status"></p>
+                                }
+                            </div>
+
+                            <button class="btn btn-primary btn-block" type="submit">Сократить ссылку</button>
+                        </form>
+                    }
                     <div class="result is-hidden" id="link-result">
                         <div class="result-head">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
